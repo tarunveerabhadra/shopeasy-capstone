@@ -1,0 +1,25 @@
+<div class="card" style="max-width:420px; margin:20px auto;">
+  <h2 style="margin-bottom:16px;">Login to ShopEasy</h2>
+
+  <form (ngSubmit)="onLogin()">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" name="email" placeholder="admin@shopeasy.com" required>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Enter password" required>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Login</button>
+  </form>
+
+  <p style="margin-top:14px; font-size:14px; text-align:center;">
+    New here? <a routerLink="/register">Register now</a>
+  </p>
+</div>

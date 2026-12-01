@@ -1,0 +1,42 @@
+<div class="card">
+  <h3 style="margin-bottom:14px;">
+    {{ productToEdit ? 'Edit Chocolate / Candy' : 'Add New Chocolate / Candy' }}
+  </h3>
+
+  <form (ngSubmit)="onSubmit()">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" [(ngModel)]="product.productName" name="productName" placeholder="e.g. Belgian Truffle" required>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" [(ngModel)]="product.category" name="category" placeholder="e.g. Dark Chocolate" required>
+      </div>
+
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" [(ngModel)]="product.price" name="price" min="1" required>
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" [(ngModel)]="product.quantity" name="quantity" min="0" required>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <div style="display:flex; gap:10px; margin-top:8px;">
+      <button type="submit" class="btn btn-primary">
+        {{ productToEdit ? 'Update Product' : 'Add Product' }}
+      </button>
+      @if (productToEdit) {
+        <button type="button" (click)="onCancel()" class="btn btn-outline">Cancel</button>
+      }
+    </div>
+  </form>
+</div>

@@ -1,0 +1,27 @@
+<div class="card" style="text-align:center; padding:48px 24px; background: linear-gradient(135deg, #fff5ee, #f7e3d4);">
+  <h1 style="font-size:36px; margin-bottom:12px;">Welcome to ShopEasy Sweets 🍬</h1>
+  <p style="font-size:16px; color:#5c3d2e; margin-bottom:24px;">
+    Artisan chocolates, truffles, sour gummies, and classic candies delivered fresh to your door.
+  </p>
+
+  @switch (userService.getUserRole()) {
+    @case ('ADMIN') {
+      <p style="margin-bottom:20px; font-weight:600; color:#6b3e26;">
+        Logged in as Store Admin — Manage your chocolate inventory below.
+      </p>
+      <a routerLink="/admin" class="btn btn-primary">Go to Admin Dashboard</a>
+    }
+    @case ('USER') {
+      <p style="margin-bottom:20px; font-weight:600; color:#6b3e26;">
+        Welcome back! Ready to fill your sweet cart?
+      </p>
+      <a routerLink="/user" class="btn btn-primary">Start Shopping</a>
+    }
+    @default {
+      <div style="display:flex; gap:12px; justify-content:center;">
+        <a routerLink="/products" class="btn btn-primary">Browse Chocolates</a>
+        <a routerLink="/register" class="btn btn-secondary">Create Account</a>
+      </div>
+    }
+  }
+</div>

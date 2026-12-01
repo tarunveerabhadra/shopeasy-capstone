@@ -1,0 +1,32 @@
+<h2 style="margin-bottom:16px;">🛒 Your Shopping Cart</h2>
+
+@if (cartService.getCartItems().length === 0) {
+  <div class="card" style="text-align:center; padding:36px;">
+    <p style="margin-bottom:16px; color:#6b7280;">Your cart is empty.</p>
+    <a routerLink="/user" class="btn btn-primary">Browse Chocolates & Candies</a>
+  </div>
+} @else {
+  <div class="card">
+    @for (item of cartService.getCartItems(); track item.product.id) {
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #f3e5dc;">
+        <div>
+          <span class="badge">{{ item.product.category | categoryUppercase }}</span>
+          <h4>{{ item.product.productName }}</h4>
+          <p style="font-size:14px; color:#6b7280;">
+            {{ item.product.price | currency:'INR' }} × {{ item.quantity }}
+          </p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px;">
+          <strong>{{ (item.product.price * item.quantity) | currency:'INR' }}</strong>
+          <button (click)="removeItem(item.product.id)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+    }
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:12px;">
+      <h3>Total Amount:</h3>
+      <h2 style="color:#6b3e26;">{{ cartService.getTotalAmount() | currency:'INR' }}</h2>
+    </div>
+  </div>
+}

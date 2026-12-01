@@ -1,0 +1,33 @@
+<nav style="background:#3b2314; color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+  <a routerLink="/home" style="color:#fff; text-decoration:none; font-size:20px; font-weight:700;">
+    🍫 ShopEasy Sweets
+  </a>
+
+  <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+    <a routerLink="/home" style="color:#f3e5dc; text-decoration:none;">Home</a>
+    <a routerLink="/products" style="color:#f3e5dc; text-decoration:none;">Chocolates & Candies</a>
+
+    @if (!userService.isLoggedIn()) {
+      <a routerLink="/login" style="color:#f3e5dc; text-decoration:none;">Login</a>
+      <a routerLink="/register" class="btn btn-secondary">Register</a>
+    }
+
+    @if (userService.isLoggedIn() && userService.getUserRole() === 'ADMIN') {
+      <a routerLink="/admin" style="color:#fcd34d; text-decoration:none; font-weight:600;">Admin Dashboard</a>
+    }
+
+    @if (userService.isLoggedIn() && userService.getUserRole() === 'USER') {
+      <a routerLink="/user" style="color:#fcd34d; text-decoration:none; font-weight:600;">User Dashboard</a>
+      <a routerLink="/cart" style="color:#f3e5dc; text-decoration:none;">
+        🛒 Cart ({{ cartService.getCartCount() }})
+      </a>
+    }
+
+    @if (userService.isLoggedIn()) {
+      <span style="font-size:13px; color:#e5d3c8;">
+        Hi, {{ userService.getCurrentUser()?.name }}
+      </span>
+      <button (click)="logout()" class="btn btn-danger">Logout</button>
+    }
+  </div>
+</nav>

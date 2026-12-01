@@ -1,0 +1,41 @@
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+  <h2>🍫 Chocolates & Candies</h2>
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search chocolates or candies..."
+    style="padding:8px 14px; border:1px solid #d6c7be; border-radius:6px; width:260px;"
+  >
+</div>
+
+@if (message) {
+  <div class="card" style="background:#dcfce7; color:#166534; padding:12px;">{{ message }}</div>
+}
+
+<div class="grid">
+  @for (product of filteredProducts; track product.id) {
+    <div class="card">
+      <span class="badge">{{ product.category | categoryUppercase }}</span>
+      <h3 style="margin-bottom:8px;">{{ product.productName }}</h3>
+      <p style="font-size:18px; font-weight:700; color:#6b3e26; margin-bottom:6px;">
+        {{ product.price | currency:'INR' }}
+      </p>
+      <p style="font-size:13px; color:#6b7280; margin-bottom:14px;">
+        In Stock: {{ product.quantity }}
+      </p>
+
+      <div style="display:flex; gap:8px;">
+        @if (userService.getUserRole() === 'ADMIN') {
+          <button (click)="goToAdminEdit()" class="btn btn-secondary">Edit</button>
+          <button (click)="deleteProduct(product.id)" class="btn btn-danger">Delete</button>
+        } @else {
+          <button (click)="addToCart(product)" class="btn btn-primary" style="width:100%;">
+            Add to Cart
+          </button>
+        }
+      </div>
+    </div>
+  } @empty {
+    <p>No chocolates or candies found.</p>
+  }
+</div>
